@@ -1,0 +1,112 @@
+{
+ "cases": [
+  {
+   "route": "/v1/hashprice",
+   "query": "BTC per PH/s per day over Bitcoin blocks 901,006 to 901,020, with their own fees?",
+   "must": [
+    "0\\.00050173 BTC per PH/s",
+    "126\\.98 T"
+   ]
+  },
+  {
+   "route": "/v1/hashprice",
+   "query": "What did the miner of Bitcoin block 840,000 get, split into subsidy and fees, and which pool was it?",
+   "must": [
+    "40\\.75061499 BTC",
+    "37\\.62561499",
+    "ViaBTC"
+   ]
+  },
+  {
+   "route": "/v1/hashprice",
+   "query": "How much did the rise in difficulty from block 850,000 to block 900,000 cut BTC per PH/s, leaving the reward as it was?",
+   "must": [
+    "-34\\.10%",
+    "\\+51\\.76%"
+   ]
+  },
+  {
+   "route": "/v1/hashprice",
+   "query": "What share of the miner reward was fees in Bitcoin blocks 902,001 to 902,012?",
+   "must": [
+    "1\\.82%",
+    "0\\.0580 BTC"
+   ]
+  },
+  {
+   "route": "/v1/hashprice",
+   "query": "We run 80 PH/s at 17 J/TH and pay $0.055 per kWh. Taking Bitcoin blocks 903,001 to 903,010 and a BTC price of $100,000, what are revenue, power cost and margin per day?",
+   "must": [
+    "4,010\\.5\\d",
+    "1,795\\.20",
+    "2,215\\.3\\d"
+   ]
+  },
+  {
+   "route": "/v1/validator",
+   "query": "Was Ethereum validator 20075 slashed? Does it still earn?",
+   "must": [
+    "^Yes",
+    "slashed",
+    "no longer earning"
+   ]
+  },
+  {
+   "route": "/v1/validator",
+   "query": "How many epochs did Ethereum validator 20075 serve, and how many days is that?",
+   "must": [
+    "213 epochs",
+    "about 1 day"
+   ]
+  },
+  {
+   "route": "/v1/validator",
+   "query": "What is the effective balance of validator 12, and does it compound beyond 32 ETH?",
+   "must": [
+    "effective balance of 32 ETH",
+    "0x00"
+   ]
+  },
+  {
+   "route": "/v1/validator",
+   "query": "A validator attested to 2,190 of 2,250 epochs in 10 days. What is its uptime?",
+   "must": [
+    "97.33%"
+   ],
+   "status": "ok"
+  },
+  {
+   "route": "/v1/hashprice",
+   "query": "What is the current Bitcoin mining difficulty?",
+   "must": [
+    "^Bitcoin mining difficulty is [\\d.]+ T",
+    "next adjustment"
+   ]
+  },
+  {
+   "route": "/v1/hashprice",
+   "query": "How much does an Antminer S21 with 200 TH/s earn per day?",
+   "must": [
+    "^200 TH/s earns 0\\.0000\\d+ BTC a day"
+   ]
+  },
+  {
+   "route": "/v1/hashprice",
+   "query": "Verify: hashprice is about $450 per PH/s per day",
+   "must": [
+    "^No, \\$450 is not right"
+   ]
+  }
+ ],
+ "changed": [
+  {
+   "route": "/v1/validator",
+   "query": "Was Ethereum validator 20075 slashed? Does it still earn?",
+   "from": "\"slashed\":true",
+   "to": "\"slashed\":false",
+   "must": [
+    "never been slashed"
+   ]
+  }
+ ]
+}
