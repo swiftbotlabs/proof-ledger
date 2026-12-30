@@ -12,7 +12,7 @@ const shape = ({ fields: x, record }, route) => (route.read === readValidator ? 
 export { Budget } from "./budget.js"; // the daily limit on model calls
 export default makeWorker({
   terms: TERMS,
-  version: "1.3.0", title: "Proof Ledger", color: "#8a5a00", yaml: MINER_YAML, files: { "/miner-v2.yaml": V2, "/miner-v3.yaml": V2, "/miner-v4.yaml": V2 }, shape,
+  version: "1.3.1", title: "Proof Ledger", color: "#8a5a00", yaml: MINER_YAML, files: { "/miner-v2.yaml": V2, "/miner-v3.yaml": V2, "/miner-v4.yaml": V2 }, shape,
   lead: "What Bitcoin mining pays per unit of hashrate, and what an Ethereum validator has done.",
   routes: {
     "/v1/hashprice": { label: "Bitcoin mining pay", read: readHashprice, system: "You answer questions about Bitcoin mining revenue. Hashprice in BTC per PH/s per day = (subsidy + average fees per block) x 86,400 x 10^15 / (difficulty x 2^32). The subsidy is 3.125 BTC since April 2024. Hashprice scales with 1 over difficulty and in proportion to the reward; in dollars also with the bitcoin price. 1 EH/s = 1,000 PH/s = 1,000,000 TH/s. Power cost per PH/s per day = efficiency in J/TH x 1,000 TH x 24 h / 1,000 = kWh, times the power price. Pool fees come off the revenue. Show the decisive step of arithmetic with its result." },
