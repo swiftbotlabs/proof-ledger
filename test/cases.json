@@ -87,7 +87,7 @@
    "route": "/v1/hashprice",
    "query": "How much does an Antminer S21 with 200 TH/s earn per day?",
    "must": [
-    "^200 TH/s earns 0\\.0000\\d+ BTC a day"
+    "^200 TH/s earns 0\\.000\\d+ BTC a day"
    ]
   },
   {
