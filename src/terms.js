@@ -1,5 +1,6 @@
 // What the words of this subject mean, for questions that name nothing to look up.
 export const TERMS = [
+  ["(?:the )?ejection balance|EJECTION_BALANCE", "When an active validator's effective balance falls to 16 ETH or below, the protocol ejects it: it is put in the exit queue by itself, leaves the active set at its exit epoch, and the rest of its balance becomes withdrawable about 27 hours later. This is not slashing."],
   ["(?:bitcoin )?(?:mining )?hash ?price", "Hashprice is what a unit of Bitcoin hashrate earns per day, usually given in dollars or BTC per PH/s per day. It rises with the bitcoin price and with fees, and falls when the difficulty rises or the block subsidy halves.", true],
   ["(?:bitcoin )?(?:mining )?hash ?rate", "Hashrate is the number of hashes a miner or the whole network computes per second. One PH/s is a thousand million million hashes a second.", true],
   ["(?:hash ?price) (?:and|vs\\.?|versus|or) (?:hash ?rate)|(?:hash ?rate) (?:and|vs\\.?|versus|or) (?:hash ?price)", "Hashrate is computing power: hashes per second. Hashprice is what one unit of that power earns per day, for example in dollars per PH/s.", true],
