@@ -23,7 +23,7 @@ curl -G https://telegraph-m14-proof.swiftbotlab.workers.dev/v1/hashprice --data-
 ```
 
 Every reply has `answer`, `confidence` and `status` (`ok`, `not_found`, `bad_input` or `error`), and `details.record` holds everything that was read.
-A reply about one validator also has `effective_balance`, in gwei.
+A reply about one validator also has `effective_balance`, in gwei. The proposer of a block is read from the header of its slot. When a past slot or day is named, the reply says whether the validator was active then, and that balances are today's: old states are no longer served.
 When a source does not answer, the reply names the part that could not be read just now. An unread source is never reported as "no record".
 
 Days can be said in words ("last Friday", "on the day of the 2024 halving"), and a month or a year is answered with its first, middle and last day. Pool shares, the last block, coins left to mine, what all miners earn together, and the power price at which common machines break even are read or worked out from the same blocks. For Ethereum as a whole: the staking rate, the total staked and the wait to enter.
