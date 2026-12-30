@@ -1,0 +1,7 @@
+// Through the whole Worker: the field the network scores this kind of question on is in the reply. Replayed sources, skipped without test/fixtures.json.
+import test from "node:test"; import assert from "node:assert/strict"; import fs from "node:fs"; import worker from "../src/index.js";
+const P = new URL("./fixtures.json", import.meta.url), FX = fs.existsSync(P) ? JSON.parse(fs.readFileSync(P, "utf8")) : null, now = FX?.["@now"]; console.log = () => {};
+if (now) { const R = Date, t = R.parse(now); globalThis.Date = class extends R { constructor(...a) { super(...(a.length ? a : [t])); } static now() { return t; } }; }
+globalThis.fetch = async (u, o) => { const x = FX[o?.body ? `${u} ${o.body}` : String(u)]; if (!x) throw new Error("no fixture"); return new Response(x.body, { status: x.status }); };
+test("a validator answer carries its effective balance in gwei", { skip: !FX && "no recorded source replies here" }, async () => { const d = await (await worker.fetch(new Request("https://x/v1/validator?" + new URLSearchParams({ query: "Was Ethereum validator 20075 slashed? Does it still earn?" })), {})).json(); assert.equal(d.status, "ok"); assert.equal(d.effective_balance, Math.round(d.details.record.validators[0].effective_balance_eth * 1e9)); });
+test("the miner file maps that field", async () => { const y = await (await worker.fetch(new Request("https://x/miner-v2.yaml"), {})).text(); assert.match(y, /\n      effective_balance:\n        path: effective_balance\n/); });
